@@ -1,313 +1,69 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EDA Python Project & Boston Housing Analysis</title>
-    
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    
-    <style>
-
-        
-
-
-        /* From the main index.html */
-        .hero { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 100px 0; }
-        .feature-card { transition: transform 0.3s; }
-        .feature-card:hover { transform: translateY(-5px); }
-
-        /* From the report.html */
-        .insight-card { margin: 10px 0; }
-        .correlation-positive { color: #28a745; }
-        .correlation-negative { color: #dc3545; }
-        .chart-container { text-align: center; margin: 20px 0; }
-        .chart-container img { max-width: 100%; height: auto; }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boston Housing – Exploratory Data Analysis | Jones Yaw Kwamehene</title>
+<meta name="description" content="What drives house prices across 506 Boston census tracts? An exploratory data analysis in Python.">
+<style>
+:root{--ink:#191919;--ink2:#666;--line:#e6e6e6;--bg:#fafafa;--card:#fff;--blue:#257de0;--orange:#f47230;--aqua:#00b894}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+header{background:#0f2747;color:#fff;padding:56px 20px 44px}header .w{max-width:1000px;margin:auto}
+h1{font-size:2.2rem;margin:0 0 8px;line-height:1.2}header p{margin:0;color:#c9d6e8;max-width:680px;font-size:1.05rem}
+.tags{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px}.tags span{background:rgba(255,255,255,.12);padding:3px 10px;border-radius:99px;font-size:.82rem}
+.links{margin-top:20px}.links a{color:#fff;margin-right:18px;font-weight:600}
+main{max-width:1000px;margin:auto;padding:28px 20px 60px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:-60px 0 32px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.kpi b{display:block;font-size:1.7rem;line-height:1.2}.kpi small{color:var(--ink2)}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px;margin-bottom:22px}
+h2{font-size:1.25rem;margin:0 0 6px}section>p{color:#333;margin:0 0 14px}
+img{width:100%;height:auto;display:block;border-radius:6px}
+.note{border-left:4px solid var(--orange)}
+table{width:100%;border-collapse:collapse;font-size:.95rem}td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}td:first-child{color:var(--ink2);width:32%}
+footer{text-align:center;color:var(--ink2);font-size:.88rem;padding:20px}footer a{color:var(--blue)}
+</style>
 </head>
 <body>
-
-    <div class="hero text-center">
-        <div class="container">
-            <h1 class="display-4 fw-bold mb-4">🔍 EDA Python Project</h1>
-            <p class="lead mb-4">Comprehensive Exploratory Data Analysis of Boston Housing Dataset</p>
-            <a href="https://github.com/Jaytech9/EDA-Python" class="btn btn-light btn-lg me-3">View on GitHub</a>
-            <a href="#report-section" class="btn btn-outline-light btn-lg">View Full Report</a>
-        </div>
-    </div>
-    
-    <div class="container my-5" id="features">
-        <div class="row text-center mb-5">
-            <div class="col-12">
-                <h2 class="display-5 mb-3">🚀 Project Features</h2>
-                <p class="lead text-muted">Professional data analysis with automated report generation</p>
-            </div>
-        </div>
-        
-        <div class="row g-4">
-            <div class="col-md-4">
-                <div class="card feature-card h-100 border-0 shadow">
-                    <div class="card-body text-center p-4">
-                        <div class="mb-3">📊</div>
-                        <h5 class="card-title">Comprehensive Analysis</h5>
-                        <p class="card-text">Statistical analysis, correlation studies, and outlier detection</p>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="col-md-4">
-                <div class="card feature-card h-100 border-0 shadow">
-                    <div class="card-body text-center p-4">
-                        <div class="mb-3">📄</div>
-                        <h5 class="card-title">HTML Reports</h5>
-                        <p class="card-text">Professional interactive reports with embedded visualizations</p>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="col-md-4">
-                <div class="card feature-card h-100 border-0 shadow">
-                    <div class="card-body text-center p-4">
-                        <div class="mb-3">🎨</div>
-                        <h5 class="card-title">Beautiful Visualizations</h5>
-                        <p class="card-text">Distribution plots, correlation heatmaps, and statistical charts</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    
-    <div class="bg-light py-5">
-        <div class="container">
-            <div class="row align-items-center">
-                <div class="col-md-6">
-                    <h3>🏠 Boston Housing Dataset Analysis</h3>
-                    <p class="mb-4">Deep dive into factors affecting housing prices including crime rates, accessibility, and socioeconomic patterns.</p>
-                    <div class="row">
-                        <div class="col-6">
-                            <h4 class="text-primary">506</h4>
-                            <p class="small text-muted">Properties Analyzed</p>
-                        </div>
-                        <div class="col-6">
-                            <h4 class="text-success">14</h4>
-                            <p class="small text-muted">Key Features</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-6 text-center">
-                    <div class="bg-white p-4 rounded shadow">
-                        <h5 class="mb-3">📈 Key Technologies</h5>
-                        <span class="badge bg-primary me-2 mb-2">Python</span>
-                        <span class="badge bg-info me-2 mb-2">Pandas</span>
-                        <span class="badge bg-success me-2 mb-2">Matplotlib</span>
-                        <span class="badge bg-warning me-2 mb-2">Seaborn</span>
-                        <span class="badge bg-danger me-2 mb-2">Scikit-learn</span>
-                        <span class="badge bg-secondary me-2 mb-2">Bootstrap</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    
-    <div class="container py-5 text-center">
-        <h3 class="mb-4">🚀 Get Started</h3>
-        <div class="row justify-content-center">
-            <div class="col-md-8">
-                <div class="bg-dark text-white p-4 rounded">
-                    <code class="text-light">
-                        git clone https://github.com/Jaytech9/EDA-Python.git<br>
-                        cd EDA-Python<br>
-                        pip install -r requirements.txt<br>
-                        python main.py
-                    </code>
-                </div>
-            </div>
-        </div>
-        <div class="mt-4">
-            <a href="https://github.com/Jaytech9/EDA-Python" class="btn btn-primary btn-lg">View Source Code</a>
-
-
- </div>
-                    
-                 <div class="document-card">
-            <div class="document-thumbnail">
-                PDF Document
-            </div>
-            <div class="document-content">
-                <h5>Boston Housing Analysis Report</h5>
-                <a href="asset/Boston_housing_market_analysis.pdf" target="_blank" class="view-btn">View Document</a>
-                <a href="asset/Boston_housing_market_analysis.pdf" download class="download-btn">Download</a>
-            </div>
-        </div>
-
-        <div class="document-card">
-            <div class="document-thumbnail">
-                PDF Document
-            </div>
-            <div class="document-content">
-                <h5>Insightful Analysis Report</h5>
-                <a href="asset/Insightful_analysis.pdf" target="_blank" class="view-btn">View Document</a>
-                <a href="asset/Insightful_analysis.pdf" download class="download-btn">Download</a>
-            </div>
-        </div>
-    </div>
+<header><div class="w">
+<h1>What drives house prices in Boston?</h1>
+<p>An exploratory analysis of 506 Boston-area census tracts: data quality checks, the strongest price drivers, and what they mean.</p>
+<div class="tags"><span>Python</span><span>Pandas</span><span>SciPy</span><span>scikit-learn</span><span>Matplotlib</span></div>
+<div class="links"><a href="https://github.com/Jaytech9/EDA-Boston">View code on GitHub</a><a href="https://github.com/Jaytech9/EDA-Boston/blob/main/notebooks/boston_eda.ipynb">Open the notebook</a></div>
+</div></header>
+<main>
+<div class="kpis">
+<div class="kpi"><b>506</b><small>census tracts, 13 features used</small></div>
+<div class="kpi"><b>$21.2k</b><small>median home value (1970 dollars)</small></div>
+<div class="kpi"><b>−0.85</b><small>correlation of price with lower-status share</small></div>
+<div class="kpi"><b>72%</b><small>of price variation explained by 3 features</small></div>
 </div>
 
-        </div>
+<section><h2>1. Prices cluster around $17k–$25k, and the data is capped</h2>
+<p>No missing values or duplicates, but 16 tracts sit at exactly $50k. The survey capped values there, so the most expensive areas are understated.</p>
+<img src="images/01_price_distribution.png" alt="Histogram of median home values with a spike at the $50k cap"></section>
 
-        
-   
+<section><h2>2. Neighbourhood status and home size matter most</h2>
+<p>Lower-status population share has the strongest link (−0.85), followed by rooms per home (+0.63). School crowding, pollution, industrial land and crime all pull prices down.</p>
+<img src="images/02_correlation_with_price.png" alt="Bar chart of Spearman correlation of each feature with price"></section>
 
+<section><h2>3. Each extra room adds about $9.1k; status has a curved effect</h2>
+<p>Prices fall quickly as the lower-status share rises from 2% to 10%, then level off. A log curve fits far better than a straight line.</p>
+<img src="images/03_rooms_and_status_vs_price.png" alt="Scatter plots of price against rooms and against lower-status share">
+<p style="margin-top:14px">Grouped into quarters, tracts with the fewest lower-status residents have a median of $31.2k, 2.3× the $13.8k of tracts with the most.</p>
+<img src="images/04_price_by_status_group.png" alt="Median price by lower-status quarter"></section>
 
-    <div class="container my-5" id="report-section">
-        <hr>
-        <h2 class="text-center mb-4">📄 Full EDA Report</h2>
-        <div class="container mt-4">
-            <h1 class="text-center mb-4">Boston Housing Dataset - EDA Report</h1>
-            <p class="text-center text-muted">Generated on 2025-09-18 01:09:48</p>
-            
-            <div class="row">
-                <div class="col-md-12">
-                    <div class="card">
-                        <div class="card-header">
-                            <h2>📊 Dataset Overview</h2>
-                        </div>
-                        <div class="card-body">
-                            <div class="row">
-                                <div class="col-md-4">
-                                    <div class="card insight-card">
-                                        <div class="card-body text-center">
-                                            <h3 class="text-primary">506</h3>
-                                            <p>Total Records</p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-md-4">
-                                    <div class="card insight-card">
-                                        <div class="card-body text-center">
-                                            <h3 class="text-success">14</h3>
-                                            <p>Features</p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-md-4">
-                                    <div class="card insight-card">
-                                        <div class="card-body text-center">
-                                            <h3 class="text-info">$36.96k</h3>
-                                            <p>Average Price</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="row mt-4">
-                <div class="col-md-12">
-                    <div class="card">
-                        <div class="card-header">
-                            <h2>🔍 Key Insights</h2>
-                        </div>
-                        <div class="card-body">
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <h4 class="correlation-positive">📈 Top Positive Correlations</h4>
-                                    <ul class="list-group">
-                                        <li class="list-group-item d-flex justify-content-between"><span>RM</span><span class="correlation-positive">+0.519</span></li>
-                                        <li class="list-group-item d-flex justify-content-between"><span>INDUS</span><span class="correlation-positive">+0.108</span></li>
-                                    </ul>
-                                </div>
-                                <div class="col-md-6">
-                                    <h4 class="correlation-negative">📉 Top Negative Correlations</h4>
-                                    <ul class="list-group">
-                                        <li class="list-group-item d-flex justify-content-between"><span>CRIM</span><span class="correlation-negative">-0.556</span></li>
-                                        <li class="list-group-item d-flex justify-content-between"><span>LSTAT</span><span class="correlation-negative">-0.513</span></li>
-                                        <li class="list-group-item d-flex justify-content-between"><span>RAD</span><span class="correlation-negative">-0.084</span></li>
-                                    </ul>
-                                </div>
-                            </div>
-                            <div class="chart-container mt-4">
-                                <h4 class="text-center">Correlation Heatmap</h4>
-                                <img src="asset/correlation_heatmap.png" alt="Correlation Heatmap">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="row mt-4">
-                <div class="col-md-12">
-                    <div class="card">
-                        <div class="card-header">
-                            <h2>📊 Feature Distributions</h2>
-                        </div>
-                        <div class="card-body">
-                            <div class="chart-container">
-                                <img src="asset/distributions.png" alt="Feature Distributions">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="row mt-4">
-                <div class="col-md-12">
-                    <div class="card">
-                        <div class="card-header">
-                            <h2>🎨 Feature Relationships</h2>
-                        </div>
-                        <div class="card-body">
-                            <div class="chart-container">
-                                <img src="asset/feature_relationships.png" alt="Feature Relationships">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-             
-            <div class="row mt-4">
-                <div class="col-md-12">
-                    <div class="card">
-                        <div class="card-header">
-                            <h2>Tareget Analysis</h2>
-                        </div>
-                        <div class="card-body">
-                            <div class="chart-container">
-                                <img src="asset/target_analysis.png" alt="target_analysis">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="row mt-4">
-                <div class="col-md-12">
-                    <div class="card">
-                        <div class="card-header">
-                            <h2>📦 Outlier Analysis</h2>
-                        </div>
-                        <div class="card-body">
-                            <div class="chart-container">
-                                <img src="asset/outlier_boxplots.png" alt="Outlier Boxplots">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-        </div>
-    </div>
+<section><h2>4. The Charles River adds a modest premium</h2>
+<p>River tracts have a median of $23.3k against $20.9k elsewhere (Mann-Whitney p = 0.002), but only 35 tracts are on the river.</p>
+<img src="images/05_price_by_river.png" alt="Box plot of prices for river and non-river tracts"></section>
 
-    
-    <footer class="bg-dark text-white text-center py-4">
-        <div class="container">
-            <p class="mb-2">Built with ❤️ by <a href="https://github.com/Jaytech9" class="text-light">Jaytech9</a></p>
-            <p class="small text-muted">EDA Python - Boston Housing Analysis Project</p>
-        </div>
-    </footer>
-    
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
-
+<section class="note"><h2>About the data</h2>
+<table>
+<tr><td>Source</td><td>Harrison &amp; Rubinfeld (1978), <i>Hedonic prices and the demand for clean air</i></td></tr>
+<tr><td>Excluded</td><td>The <code>b</code> column, derived from the share of Black residents. It rests on an assumption about race and house prices that is not acceptable.</td></tr>
+<tr><td>Limits</td><td>1970 data, prices capped at $50k, and correlation is not causation.</td></tr>
+</table></section>
+</main>
+<footer>Analysis by <b>Jones Yaw Kwamehene</b>, Data Analyst, Accra · <a href="https://jaytech9.com">jaytech9.com</a> · <a href="https://www.linkedin.com/in/jones-kwamehene-885a6a25a">LinkedIn</a> · <a href="https://github.com/Jaytech9">GitHub</a></footer>
 </body>
 </html>

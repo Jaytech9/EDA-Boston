@@ -1,173 +1,57 @@
-# EDA Python - Boston Housing Analysis (https://jaytech9.github.io/EDA-Boston/) 
+# Boston Housing – Exploratory Data Analysis
 
-A comprehensive Exploratory Data Analysis (EDA) project analyzing the Boston Housing dataset using Python. This project demonstrates various data analysis techniques, visualization methods, and statistical insights.
+**Live report:** https://jaytech9.github.io/EDA-Boston/
 
-**File: README.md** - Complete project documentation
+What drives house prices across 506 Boston-area census tracts? This project profiles the classic Boston Housing data, checks its quality, and answers four questions with clear charts.
 
-## 🎯 Project Overview
+`Python` `Pandas` `SciPy` `scikit-learn` `Matplotlib` `EDA`
 
-This project performs an in-depth exploratory data analysis on the Boston Housing dataset, providing insights into factors that influence housing prices in Boston. The analysis includes data cleaning, statistical analysis, correlation studies, outlier detection, and comprehensive visualizations.
+## Key findings
 
-## 📊 Dataset Information
+| Question | Answer |
+|---|---|
+| How are prices distributed? | Median **$21.2k** (mean $22.5k), right-skewed. **16 tracts are capped at exactly $50k**, so the top of the market is hidden. |
+| What moves with price? | Lower-status population share (Spearman **−0.85**) and rooms per home (**+0.63**) lead. Pupil-teacher ratio, pollution, industrial land and crime all pull prices down (about −0.56 each). |
+| How strong are the top two drivers? | Each extra room adds about **$9.1k**. Tracts with the fewest lower-status residents have a median of **$31.2k**, 2.3× the $13.8k of tracts with the most. The status effect is curved: prices fall fast at first, then level off. |
+| Does the Charles River matter? | Yes, modestly: median **$23.3k vs $20.9k** (Mann-Whitney p = 0.002), but only 35 tracts are on the river. |
 
-The Boston Housing dataset contains information about various factors that might influence housing prices:
+Three features (rooms, pupil-teacher ratio, log of lower-status share) explain about **72%** of price variation in a 5-fold cross-validated linear model.
 
-- **CRIM**: Per capita crime rate by town
-- **ZN**: Proportion of residential land zoned for lots over 25,000 sq.ft.
-- **INDUS**: Proportion of non-retail business acres per town
-- **CHAS**: Charles River dummy variable (= 1 if tract bounds river; 0 otherwise)
-- **NOX**: Nitric oxides concentration (parts per 10 million)
-- **RM**: Average number of rooms per dwelling
-- **AGE**: Proportion of owner-occupied units built prior to 1940
-- **DIS**: Weighted distances to five Boston employment centres
-- **RAD**: Index of accessibility to radial highways
-- **TAX**: Full-value property-tax rate per $10,000
-- **PTRATIO**: Pupil-teacher ratio by town
-- **B**: Proportion of blacks by town
-- **LSTAT**: % lower status of the population
-- **MEDV**: Median value of owner-occupied homes in $1000's (Target Variable)
+![Price distribution](images/01_price_distribution.png)
+![Correlation with price](images/02_correlation_with_price.png)
+![Rooms and status vs price](images/03_rooms_and_status_vs_price.png)
+![Price by status group](images/04_price_by_status_group.png)
+![Price by river](images/05_price_by_river.png)
 
-## 🚀 Features
+## A note on the data
 
-### Data Analysis Components
-- **Basic Dataset Information**: Shape, data types, memory usage
-- **Missing Data Analysis**: Detection and handling of null values
-- **Distribution Analysis**: Histogram and density plots for all numerical variables
-- **Correlation Analysis**: Heatmap and correlation coefficients
-- **Outlier Detection**: Box plots and statistical outlier identification
-- **Target Variable Analysis**: Deep dive into housing price distributions
-- **Feature-Target Relationships**: Scatter plots showing relationships with price
+The original dataset includes `b`, a variable derived from the share of Black residents in each town. It rests on an assumption about race and house prices that is not acceptable, and scikit-learn removed the dataset for this reason. **This analysis leaves `b` out.** The data is also from 1970, and correlation here is not causation.
 
-### Visualizations Generated
-- Distribution plots for all numerical variables
-- Correlation heatmap
-- Outlier detection box plots
-- Target variable analysis plots
-- Feature-target relationship scatter plots
-
-## 📋 Requirements
+## Project structure
 
 ```
-pandas>=1.3.0
-numpy>=1.21.0
-matplotlib>=3.4.0
-seaborn>=0.11.0
-scipy>=1.7.0
-scikit-learn>=1.0.0
+EDA-Boston/
+├── data/BostonHousing.csv      # 506 tracts, 14 columns
+├── notebooks/boston_eda.ipynb  # full analysis, executed
+├── images/                     # the five charts
+├── scripts/build_nb.py         # rebuilds the notebook
+├── index.html                  # live report (GitHub Pages)
+└── requirements.txt
 ```
 
-## 🛠️ Installation
+## Run it
 
-1. Clone the repository:
 ```bash
-git clone https://github.com/yourusername/EDA-Python.git
-cd EDA-Python
-```
-
-2. Install required packages:
-```bash
+git clone https://github.com/Jaytech9/EDA-Boston.git
+cd EDA-Boston
 pip install -r requirements.txt
+jupyter notebook notebooks/boston_eda.ipynb
 ```
 
-## 🎮 Usage
+## Data source
 
-### Quick Start
-```python
-from main import BostonHousingEDA
+Harrison, D. and Rubinfeld, D.L. (1978), *Hedonic prices and the demand for clean air*, Journal of Environmental Economics and Management 5, 81–102. CSV copy from the [selva86/datasets](https://github.com/selva86/datasets) collection.
 
-# Initialize and run complete EDA
-eda = BostonHousingEDA()
-eda.run_full_eda()
-```
+## Author
 
-### Custom Analysis
-```python
-# Initialize EDA
-eda = BostonHousingEDA()
-
-# Run individual components
-eda.basic_info()
-eda.distribution_analysis()
-eda.correlation_analysis()
-eda.outlier_analysis()
-```
-
-### Running the Script
-```bash
-python main.py
-```
-
-## 📈 Key Insights
-
-The analysis reveals several important findings:
-
-- **Strong Predictors**: Features like LSTAT (% lower status population) and RM (average rooms) show strong correlations with housing prices
-- **Geographic Factors**: Charles River proximity and accessibility affect property values
-- **Quality of Life**: Crime rates and pollution levels negatively impact housing prices
-- **Socioeconomic Patterns**: Clear relationships between demographic factors and property values
-
-## 📊 Generated Files
-
-The analysis produces several visualization files:
-- `distributions.png` - Distribution plots for all variables
-- `correlation_heatmap.png` - Correlation matrix heatmap
-- `outlier_boxplots.png` - Box plots for outlier detection
-- `target_analysis.png` - Target variable analysis
-- `feature_relationships.png` - Feature-target relationship plots
-
-## 🔧 Project Structure
-
-```
-EDA-Python/
-│
-├── main.py              # Main EDA class and execution
-├── README.md            # Project documentation
-├── requirements.txt     # Python dependencies
-├── .gitignore          # Git ignore file
-│
-└── outputs/            # Generated visualizations (created after running)
-    ├── distributions.png
-    ├── correlation_heatmap.png
-    ├── outlier_boxplots.png
-    ├── target_analysis.png
-    └── feature_relationships.png
-```
-
-## 🤝 Contributing
-
-Contributions are welcome! Here are some ways you can contribute:
-
-1. **Fork the repository**
-2. **Create a feature branch**: `git checkout -b feature/amazing-feature`
-3. **Commit your changes**: `git commit -m 'Add amazing feature'`
-4. **Push to the branch**: `git push origin feature/amazing-feature`
-5. **Open a Pull Request**
-
-### Ideas for Contributions
-- Add more advanced statistical tests
-- Implement machine learning models for prediction
-- Create interactive visualizations with Plotly
-- Add time series analysis if temporal data available
-- Enhance documentation with more examples
-
-## 📝 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 🙏 Acknowledgments
-
-- Boston Housing dataset from UCI Machine Learning Repository
-- Inspiration from Generation Ghana DA 
-- Inspiration from various EDA projects in the data science community
-- Thanks to the Python data science ecosystem (pandas, matplotlib, seaborn, scipy)
-
-## 📚 Learning Resources
-
-- [Pandas Documentation](https://pandas.pydata.org/docs/)
-- [Seaborn Tutorial](https://seaborn.pydata.org/tutorial.html)
-- [Matplotlib Gallery](https://matplotlib.org/stable/gallery/)
-- [EDA Best Practices](https://towardsdatascience.com/exploratory-data-analysis-8fc1cb20fd15)
-
----
-
-⭐ If you found this project helpful, please give it a star!
+**Jones Yaw Kwamehene** · Data Analyst, Accra · [LinkedIn](https://www.linkedin.com/in/jones-kwamehene-885a6a25a) · [jaytech9.com](https://jaytech9.com) · [GitHub](https://github.com/Jaytech9)
